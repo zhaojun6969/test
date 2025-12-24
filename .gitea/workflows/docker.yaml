@@ -24,17 +24,13 @@ jobs:
       
       - name: Create container and extract dist
         run: |
-          docker rm -f vue-container || true
-          docker volume rm frontend-dist || true
-
           # 创建容器但不运行
           docker run --name vue-container -v frontend-dist:/dist -d vue-app
-
+          
+          
           # 从容器复制 dist 到主机
-          docker run --rm -v frontend-dist:/source -v /docker/front/www:/target alpine \
-            sh -c "cp -r /source/* /target/ 2>/dev/null || echo '复制完成'"
+          docker cp vue-container:/build/dist /docker/front/www
           
-          
-          
-
+          # 清理容器
+          # docker rm vue-container
 
