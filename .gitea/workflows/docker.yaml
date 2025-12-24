@@ -11,11 +11,18 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+
+    container:
+      image: ghcr.io/catthehacker/ubuntu:act-latest
+      options: 
+        - --user root
+        - --network host
     
     steps:
       - name: Add host entry for Gitea
         run: |
           echo "${{ vars.GITEAHOST }} my_gitea" | tee -a /etc/hosts
+          
 
       - name: Checkout code
         uses: actions/checkout@v3
