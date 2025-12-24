@@ -15,7 +15,7 @@ jobs:
     container:
       options: 
         - --user root
-        - --network app
+        - --network host
     
     steps:
       - run: echo "容器启动成功"
