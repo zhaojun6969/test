@@ -11,10 +11,10 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    
+
     container:
       image: node:20-alpine  # 使用 Node.js 18 容器
-      options: --privileged  # 如果需要特权模式
+      options: --privileged --network=app -v /docker/front/www:/docker/front/www # 如果需要特权模式
     
     steps:
       - name: Add host entry for Gitea
