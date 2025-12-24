@@ -28,7 +28,7 @@ jobs:
           docker rm --force vue-container || true;
 
           # 创建容器但不运行
-          docker run --name vue-container -v frontend-dist:/dist -d vue-app
+          docker run --name vue-container   vue-app
           
           
           # 从容器复制 dist 到主机
