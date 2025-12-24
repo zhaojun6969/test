@@ -15,6 +15,7 @@ jobs:
     container:
       image: node:20-alpine
       options: 
+        - --user root
         - --network app
     
     steps:
