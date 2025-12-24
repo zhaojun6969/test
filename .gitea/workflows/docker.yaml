@@ -27,8 +27,6 @@ jobs:
           # 创建容器但不运行
           docker create --name vue-container vue-app
           
-          # 创建主机目录
-          mkdir -p /tmp/vue-dist
           
           # 从容器复制 dist 到主机
           docker cp vue-container:/build/dist /docker/front/www
@@ -38,34 +36,4 @@ jobs:
           
           # 清理容器
           # docker rm vue-container
-
-jobs:
-  build-and-push:
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Add host entry for Gitea
-        run: |
-          echo "${{ vars.GITEAHOST }} my_gitea" | sudo tee -a /etc/hosts
-
-      - name: Checkout code
-        uses: https://gitea.com/actions/checkout@v3
-
-
-      # - name: Login to Docker Hub1
-      #   uses: https://gitea.com/docker/login-action@v3
-      #   with:
-      #     registry: ${{ vars.GIT_URL }}/zhaojun/deo_core
-      #     username: ${{ vars.GIT_USER }}
-      #     password: ${{ secrets.GIT_PASS }}
-
-      - name: Build Docker image
-        run: docker build -t ${{ vars.GIT_URL }}/${{ vars.GIT_USER }}/${{ vars.APP_NAME }}:${{ vars.APP_VESION }} .
-
-      - name: Run Docker container
-        run: docker rm --force ${{ vars.APP_NAME }};docker run ${{vars.DOCKER_APPEND}} -d -v /docker/deo/upload:/app/upload --name ${{ vars.APP_NAME }}  ${{ vars.GIT_URL }}/${{ vars.GIT_USER }}/${{ vars.APP_NAME }}:${{ vars.APP_VESION }}
-
-
-      # - name: push Docker Image
-      #   run: docker push ${{ vars.GIT_URL }}/${{ vars.GIT_USER }}/${{ vars.APP_NAME }}:${{ vars.APP_VESION }}
 
