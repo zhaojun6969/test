@@ -20,9 +20,9 @@ jobs:
  
 
     steps:
-      - name: Add host entry for Gitea
-        run: |
-          echo "${{ vars.GITEAHOST }} my_gitea" | tee -a /etc/hosts
+      # - name: Add host entry for Gitea
+      #   run: |
+      #     echo "${{ vars.GITEAHOST }} my_gitea" | tee -a /etc/hosts
     
       - name: Checkout code
         uses: actions/checkout@v3
