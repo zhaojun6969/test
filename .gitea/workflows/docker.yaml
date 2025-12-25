@@ -15,8 +15,6 @@ jobs:
     container: docker.gitea.com/runner-images:ubuntu-latest
 
     steps:
-      - name: Install curl (if needed)
-        run: apt-get update && apt-get install -y curl
 
       - name: Test access to Gitea
         run: curl -v http://my_gitea:3000
