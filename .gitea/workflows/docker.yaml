@@ -26,9 +26,10 @@ jobs:
       #     echo "${{ vars.GITEAHOST }} my_gitea" | tee -a /etc/hosts
 
       - name: Test access to Gitea
-        run: curl -v http://host.docker.internal:3000
-        run: curl -v http://my_gitea:3000
-
+        run: 
+          curl -v http://host.docker.internal:3000
+          curl -v http://my_gitea:3000
+          
       - name: Checkout code
         uses: actions/checkout@v3
       
