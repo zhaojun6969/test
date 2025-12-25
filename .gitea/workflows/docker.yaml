@@ -17,6 +17,7 @@ jobs:
       image: docker.gitea.com/runner-images:ubuntu-latest
       options: --network app
 
+
     steps:
 
       - name: Test access to Gitea
