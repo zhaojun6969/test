@@ -39,7 +39,7 @@ jobs:
           docker cp vue-container:build/dist /docker/front/test
 
           chmod -R 777 /docker/front/test
-          docker cp/docker/front/test  my_caddy:/docker/front/test
+          docker cp /docker/front/test  my_caddy:/docker/front/test
 
           
 
