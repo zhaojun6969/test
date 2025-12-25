@@ -15,7 +15,7 @@ jobs:
 
     container:
     #   # image: node:20-alpine  # 使用 Node.js 18 容器
-      options: --privileged --network=host 
+      options: --privileged --network=app 
     
     steps:
       # - name: Add host entry for Gitea
