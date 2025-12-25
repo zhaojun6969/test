@@ -13,9 +13,9 @@ jobs:
     runs-on: ubuntu-latest
 
     # container: docker.gitea.com/runner-images:ubuntu-latest
-    container:
-      image: docker.gitea.com/runner-images:ubuntu-latest
-      options: --network host --add-host host.docker.internal:host-gateway
+    # container:
+    #   image: docker.gitea.com/runner-images:ubuntu-latest
+    #   options: --network host --add-host host.docker.internal:host-gateway
 
  
 
