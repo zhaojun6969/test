@@ -18,9 +18,9 @@ jobs:
       options: --privileged --network=app 
     
     steps:
-      # - name: Add host entry for Gitea
-      #   run: |
-      #     echo "${{ vars.GITEAHOST }} my_gitea" | tee -a /etc/hosts
+      - name: Add host entry for Gitea
+        run: |
+          echo "127.0.0.1 my_gitea" | tee -a /etc/hosts
     
       - name: Checkout code
         uses: actions/checkout@v3
