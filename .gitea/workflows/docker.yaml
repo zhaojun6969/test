@@ -33,6 +33,7 @@ jobs:
 
           rm -rf /docker/front/www/*
           mkdir -p /docker/front/www
+          chmod -R 777 /docker/front/www
 
           # 创建容器但不运行
           docker run --name vue-container -v /docker/front/www:/build/dist:rw  vue-app
