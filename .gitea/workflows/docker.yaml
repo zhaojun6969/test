@@ -31,13 +31,13 @@ jobs:
         run: |
           docker rm --force vue-container || true;
 
+          rm -rf /docker/front/www/*
+
           # 创建容器但不运行
-          docker run --name vue-container   vue-app
+          docker run --name vue-container -v /docker/front/www:/build/dist  vue-app
           
           
-          # 从容器复制 dist 到主机
-          docker cp vue-container:/build/dist /docker/front/www
+          docker cp /docker/front/www my_caddy:/docker/front/www
+
           
-          # 清理容器
-          # docker rm vue-container
 
