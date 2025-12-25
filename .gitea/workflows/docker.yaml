@@ -18,36 +18,30 @@ jobs:
     #   options: --network host --add-host host.docker.internal:host-gateway
 
  
-
     steps:
-
-      - name: Test access to Gitea
-        run: curl -v http://host.docker.internal:3000
+      - name: Add host entry for Gitea
+        run: |
+          echo "host.docker.internal my_gitea" | tee -a /etc/hosts
     
-    # steps:
-    #   - name: Add host entry for Gitea
-    #     run: |
-    #       echo "${{ vars.GITEAHOST }} my_gitea" | tee -a /etc/hosts
-    
-    #   - name: Checkout code
-    #     uses: actions/checkout@v3
+      - name: Checkout code
+        uses: actions/checkout@v3
       
-    #   - name: Build Docker image
-    #     run: docker build -t vue-app .
+      - name: Build Docker image
+        run: docker build -t vue-app .
       
-    #   - name: Create container and extract dist
-    #     run: |
-    #       docker rm --force vue-container || true;
+      - name: Create container and extract dist
+        run: |
+          docker rm --force vue-container || true;
 
-    #       rm -rf /docker/front/test/*
-    #       mkdir -p /docker/front/test
+          rm -rf /docker/front/test/*
+          mkdir -p /docker/front/test
 
-    #       # 创建容器但不运行
-    #       docker run --name vue-container  vue-app
-    #       docker cp vue-container:build/dist /docker/front/test
+          # 创建容器但不运行
+          docker run --name vue-container  vue-app
+          docker cp vue-container:build/dist /docker/front/test
 
-    #       chmod -R 777 /docker/front/test
-    #       docker cp /docker/front/test  my_caddy:/docker/front/test
+          chmod -R 777 /docker/front/test
+          docker cp /docker/front/test  my_caddy:/docker/front/test
 
           
 
