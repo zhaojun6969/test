@@ -10,7 +10,8 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    # runs-on: ubuntu-latest
+    runs-on: host
 
     container:
       # image: node:20-alpine  # 使用 Node.js 18 容器
