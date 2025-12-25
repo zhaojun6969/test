@@ -31,14 +31,15 @@ jobs:
         run: |
           docker rm --force vue-container || true;
 
-          rm -rf /docker/front/www/*
-          mkdir -p /docker/front/www
-          chmod -R 777 /docker/front/www
+          rm -rf /docker/front/test/*
+          mkdir -p /docker/front/test
 
           # 创建容器但不运行
           docker run --name vue-container  vue-app
-          docker cp vue-container:build/dist /docker/front/www
-          docker cp /docker/front/www my_caddy:/docker/front/www
+          docker cp vue-container:build/dist /docker/front/test
+
+          chmod -R 777 /docker/front/test
+          docker cp/docker/front/test  my_caddy:/docker/front/test
 
           
 
