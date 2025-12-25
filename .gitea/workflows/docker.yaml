@@ -12,7 +12,10 @@ jobs:
   build:
     runs-on: ubuntu-latest
 
-    container: docker.gitea.com/runner-images:ubuntu-latest
+    # container: docker.gitea.com/runner-images:ubuntu-latest
+    container:
+      image: docker.gitea.com/runner-images:ubuntu-latest
+      options: --network app
 
     steps:
 
