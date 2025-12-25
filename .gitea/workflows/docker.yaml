@@ -14,7 +14,7 @@ jobs:
 
     # container: docker.gitea.com/runner-images:ubuntu-latest
     container:
-      image: docker.gitea.com/runner-images:ubuntu-latest
+      # image: docker.gitea.com/runner-images:ubuntu-latest
       options: --network host  --add-host=my_gitea:host-gateway
 
  
