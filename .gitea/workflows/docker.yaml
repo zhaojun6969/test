@@ -15,7 +15,7 @@ jobs:
     # container: docker.gitea.com/runner-images:ubuntu-latest
     container:
       image: docker.gitea.com/runner-images:ubuntu-latest
-      options: --network app
+      options: --network host
 
 
     steps:
