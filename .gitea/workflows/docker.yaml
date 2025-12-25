@@ -15,6 +15,9 @@ jobs:
     container: ubuntu:latest
 
     steps:
+      - name: Install curl (if needed)
+        run: apt-get update && apt-get install -y curl
+        
       - name: Test access to Gitea
         run: curl -v http://gitea:3000
     
