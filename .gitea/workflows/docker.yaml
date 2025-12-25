@@ -12,7 +12,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
 
-    container: ubuntu:latest
+    container: docker.gitea.com/runner-images:ubuntu-latest
 
     steps:
       - name: Install curl (if needed)
