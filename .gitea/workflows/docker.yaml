@@ -36,10 +36,8 @@ jobs:
           chmod -R 777 /docker/front/www
 
           # 创建容器但不运行
-          docker run --name vue-container -v /docker/front/www:/build/dist:rw  vue-app
-          docker stop vue-container || true
-
-          
+          docker run --name vue-container  vue-app
+          docker cp vue-container:build/dist /docker/front/www
           docker cp /docker/front/www my_caddy:/docker/front/www
 
           
