@@ -35,8 +35,9 @@ jobs:
           mkdir -p /docker/front/www
 
           # 创建容器但不运行
-          docker run --name vue-container -v /docker/front/www:/build/dist  vue-app
-          
+          docker run --name vue-container -v /docker/front/www:/build/dist:rw  vue-app
+          docker stop vue-container || true
+
           
           docker cp /docker/front/www my_caddy:/docker/front/www
 
