@@ -20,7 +20,7 @@ jobs:
     steps:
       - name: Add host entry for Gitea
         run: |
-          echo "127.0.0.1 my_gitea" | tee -a /etc/hosts
+          echo "${{ vars.GITEAHOST }} my_gitea" | tee -a /etc/hosts
     
       - name: Checkout code
         uses: actions/checkout@v3
